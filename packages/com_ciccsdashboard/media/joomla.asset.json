@@ -1,0 +1,30 @@
+{
+  "$schema": "https://developer.joomla.org/schemas/json-schema/web_assets.json",
+  "name": "com_ciccsdashboard",
+  "version": "2.2.0",
+  "description": "Assets do painel de indicadores da Cadeia Criativa.",
+  "license": "GPL-2.0-or-later",
+  "assets": [
+    {
+      "name": "com_ciccsdashboard.fontes",
+      "type": "style",
+      "uri": "https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap"
+    },
+    {
+      "name": "com_ciccsdashboard.painel",
+      "type": "style",
+      "uri": "com_ciccsdashboard/painel.css",
+      "dependencies": [
+        "com_ciccsdashboard.fontes"
+      ]
+    },
+    {
+      "name": "com_ciccsdashboard.painel",
+      "type": "script",
+      "uri": "com_ciccsdashboard/painel.js",
+      "attributes": {
+        "defer": true
+      }
+    }
+  ]
+}

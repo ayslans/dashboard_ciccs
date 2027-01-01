@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<form>
+	<fieldset name="acesso">
+		<field name="id" type="hidden" default="0" filter="int" />
+		<field
+			name="mes"
+			type="text"
+			label="COM_CICCSDASHBOARD_CAMPO_MES"
+			description="COM_CICCSDASHBOARD_CAMPO_MES_DESC"
+			hint="AAAA-MM"
+			pattern="\d{4}-(0[1-9]|1[0-2])"
+			maxlength="7"
+			filter="string"
+			required="true"
+		/>
+		<field
+			name="acessos"
+			type="number"
+			label="COM_CICCSDASHBOARD_CAMPO_ACESSOS"
+			description="COM_CICCSDASHBOARD_CAMPO_ACESSOS_DESC"
+			min="0"
+			step="1"
+			filter="int"
+			required="true"
+		/>
+		<field name="state" type="list" label="JSTATUS" default="1" filter="int" validate="options">
+			<option value="1">JPUBLISHED</option>
+			<option value="0">JUNPUBLISHED</option>
+		</field>
+	</fieldset>
+</form>

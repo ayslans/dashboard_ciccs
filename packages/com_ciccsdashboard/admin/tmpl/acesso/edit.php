@@ -1,0 +1,39 @@
+<?php
+
+/**
+ * @package     com_ciccsdashboard
+ *
+ * @copyright   (C) 2026 Cadeia Criativa
+ * @license     GNU General Public License version 2 or later; see LICENSE.txt
+ */
+
+use CadeiaCriativa\Component\Ciccsdashboard\Administrator\View\Acesso\HtmlView;
+use Joomla\CMS\HTML\HTMLHelper;
+use Joomla\CMS\Language\Text;
+use Joomla\CMS\Router\Route;
+
+// phpcs:disable PSR1.Files.SideEffects
+\defined('_JEXEC') or die;
+// phpcs:enable PSR1.Files.SideEffects
+
+/** @var HtmlView $this */
+
+$this->getDocument()->getWebAssetManager()
+    ->useScript('keepalive')
+    ->useScript('form.validate');
+?>
+<form action="<?php echo Route::_('index.php?option=com_ciccsdashboard&layout=edit&id=' . (int) $this->item->id); ?>"
+	method="post" name="adminForm" id="acesso-form" class="form-validate"
+	aria-label="<?php echo $this->escape(Text::_(empty($this->item->id) ? 'COM_CICCSDASHBOARD_ACESSO_NOVO' : 'COM_CICCSDASHBOARD_ACESSO_EDITAR')); ?>">
+	<div class="row">
+		<div class="col-lg-6">
+			<fieldset class="options-form">
+				<legend><?php echo Text::_('COM_CICCSDASHBOARD_ACESSO_DADOS'); ?></legend>
+				<?php echo $this->form->renderFieldset('acesso'); ?>
+			</fieldset>
+		</div>
+	</div>
+
+	<input type="hidden" name="task" value="">
+	<?php echo HTMLHelper::_('form.token'); ?>
+</form>

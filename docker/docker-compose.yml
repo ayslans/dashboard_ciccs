@@ -1,0 +1,54 @@
+# Ambiente LOCAL de desenvolvimento: Joomla 6.1.4, PHP 8.3 e MariaDB. Não é a infraestrutura de produção.
+#
+#   docker compose -f docker/docker-compose.yml --env-file docker/.env up -d
+#   bash docker/instalar.sh        (gera o pacote e instala/atualiza o componente)
+#
+# Na primeira subida o Joomla é instalado sozinho. O componente NÃO é instalado pelo
+# JOOMLA_EXTENSIONS_PATHS: o instalador do Joomla remove o zip depois de instalar e falha
+# num volume somente leitura; montar dist/ com escrita apagaria o artefato do build.
+name: ciccs-dashboard
+
+services:
+  db:
+    image: mariadb:11.4
+    restart: unless-stopped
+    environment:
+      MARIADB_DATABASE: ${DB_NAME}
+      MARIADB_USER: ${DB_USER}
+      MARIADB_PASSWORD: ${DB_PASSWORD}
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"
+    volumes:
+      - db_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  joomla:
+    image: joomla:6.1.4-php8.3-apache
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "${JOOMLA_PORT:-8080}:80"
+    environment:
+      JOOMLA_DB_HOST: db
+      JOOMLA_DB_TYPE: mysqli
+      JOOMLA_DB_NAME: ${DB_NAME}
+      JOOMLA_DB_USER: ${DB_USER}
+      JOOMLA_DB_PASSWORD: ${DB_PASSWORD}
+      JOOMLA_DB_PREFIX: ccd_
+      JOOMLA_SITE_NAME: Cadeia Criativa (local)
+      JOOMLA_ADMIN_USER: ${JOOMLA_ADMIN_NAME}
+      JOOMLA_ADMIN_USERNAME: ${JOOMLA_ADMIN_USERNAME}
+      JOOMLA_ADMIN_PASSWORD: ${JOOMLA_ADMIN_PASSWORD}
+      JOOMLA_ADMIN_EMAIL: ${JOOMLA_ADMIN_EMAIL}
+    volumes:
+      - joomla_data:/var/www/html
+      - ../dist:/dist:ro
+
+volumes:
+  db_data:
+  joomla_data:

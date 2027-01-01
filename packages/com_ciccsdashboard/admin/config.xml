@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<config>
+	<fieldset name="importacao" label="COM_CICCSDASHBOARD_CONFIG_IMPORTACAO">
+		<field
+			name="planilha"
+			type="text"
+			label="COM_CICCSDASHBOARD_CONFIG_PLANILHA"
+			description="COM_CICCSDASHBOARD_CONFIG_PLANILHA_DESC"
+			default="acoes-padronizadas.xlsx"
+			filter="path"
+			pattern="[A-Za-z0-9._\-]+\.xlsx"
+			required="true"
+		/>
+	</fieldset>
+	<fieldset name="permissions" label="JCONFIG_PERMISSIONS_LABEL" description="JCONFIG_PERMISSIONS_DESC">
+		<field
+			name="rules"
+			type="rules"
+			label="JCONFIG_PERMISSIONS_LABEL"
+			validate="rules"
+			filter="rules"
+			component="com_ciccsdashboard"
+			section="component"
+		/>
+	</fieldset>
+</config>

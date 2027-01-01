@@ -1,0 +1,25 @@
+{
+    "name": "cadeiacriativa/dashboard-ciccs",
+    "description": "Painel de indicadores da Cadeia Criativa (componente Joomla com_ciccsdashboard). Composer só para ferramentas de desenvolvimento: nada daqui vai para o pacote instalável.",
+    "type": "project",
+    "license": "GPL-2.0-or-later",
+    "require-dev": {
+        "phpunit/phpunit": "^11.5",
+        "psr/log": "^3.0"
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "CadeiaCriativa\\Component\\Ciccsdashboard\\Administrator\\": "packages/com_ciccsdashboard/admin/src/",
+            "CadeiaCriativa\\Component\\Ciccsdashboard\\Tests\\": "tests/"
+        }
+    },
+    "config": {
+        "platform": {
+            "php": "8.3.36"
+        },
+        "sort-packages": true
+    },
+    "scripts": {
+        "test": "phpunit"
+    }
+}

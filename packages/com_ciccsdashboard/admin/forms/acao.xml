@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Campos = colunas da aba "AÇÕES PADRONIZADAS" (Ano e Mês saem da data; Situação e Origem só nas linhas importadas). -->
+<form addfieldprefix="CadeiaCriativa\Component\Ciccsdashboard\Administrator\Field">
+	<fieldset name="acao">
+		<field name="id" type="hidden" default="0" filter="int" />
+
+		<field
+			name="data"
+			type="calendar"
+			label="COM_CICCSDASHBOARD_CAMPO_DATA"
+			description="COM_CICCSDASHBOARD_CAMPO_DATA_DESC"
+			format="%Y-%m-%d"
+			translateformat="false"
+			showtime="false"
+			filldate="false"
+			filter="string"
+			required="true"
+		/>
+
+		<field
+			name="tipo"
+			type="tipoacao"
+			label="COM_CICCSDASHBOARD_CAMPO_TIPO"
+			description="COM_CICCSDASHBOARD_CAMPO_TIPO_DESC"
+			required="true"
+			validate="options"
+		>
+			<option value="">COM_CICCSDASHBOARD_SELECIONE_TIPO</option>
+		</field>
+
+		<field
+			name="evento"
+			type="text"
+			label="COM_CICCSDASHBOARD_CAMPO_EVENTO"
+			description="COM_CICCSDASHBOARD_CAMPO_EVENTO_DESC"
+			hint="COM_CICCSDASHBOARD_CAMPO_EVENTO_HINT"
+			maxlength="255"
+			filter="string"
+			required="true"
+		/>
+
+		<field
+			name="carga_horaria"
+			type="number"
+			label="COM_CICCSDASHBOARD_CAMPO_CARGA"
+			description="COM_CICCSDASHBOARD_CAMPO_CARGA_DESC"
+			min="0"
+			max="999"
+			step="0.25"
+			default="1"
+			filter="float"
+			required="true"
+		/>
+
+		<field
+			name="publico"
+			type="number"
+			label="COM_CICCSDASHBOARD_CAMPO_PUBLICO"
+			description="COM_CICCSDASHBOARD_CAMPO_PUBLICO_DESC"
+			min="0"
+			max="100000"
+			step="1"
+			default="0"
+			filter="int"
+			required="true"
+		/>
+
+		<field
+			name="promotor"
+			type="promotor"
+			label="COM_CICCSDASHBOARD_CAMPO_PROMOTOR"
+			description="COM_CICCSDASHBOARD_CAMPO_PROMOTOR_DESC"
+			hint="COM_CICCSDASHBOARD_CAMPO_PROMOTOR_HINT"
+			maxlength="150"
+			filter="string"
+			required="true"
+		/>
+	</fieldset>
+
+	<fieldset name="publicacao">
+		<field
+			name="state"
+			type="list"
+			label="JSTATUS"
+			default="1"
+			filter="int"
+			validate="options"
+		>
+			<option value="1">JPUBLISHED</option>
+			<option value="0">JUNPUBLISHED</option>
+			<option value="-2">JTRASHED</option>
+		</field>
+	</fieldset>
+</form>

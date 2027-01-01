@@ -1,0 +1,3 @@
+# A planilha é lida pelo PHP; nunca servida diretamente pelo servidor web.
+# (No nginx do site, o equivalente é: location ^~ /administrator/components/com_ciccsdashboard/data/ { deny all; })
+Require all denied
