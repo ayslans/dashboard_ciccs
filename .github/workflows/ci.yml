@@ -1,0 +1,39 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testes:
+    name: Testes e pacote
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      # A imagem vem do docker-compose.yml: as atualizações do Dependabot são testadas com a versão proposta.
+      - name: Definir a imagem do Joomla
+        run: |
+          imagem="$(sed -n 's/^ *image: \(joomla:.*\)$/\1/p' docker/docker-compose.yml)"
+          test -n "$imagem"
+          echo "IMAGEM=$imagem" >> "$GITHUB_ENV"
+
+      - name: Instalar dependências
+        run: docker run --rm -v "$PWD":/app -w /app composer:2 composer install --no-interaction --no-progress
+
+      - name: Testes
+        run: docker run --rm -v "$PWD":/app -w /app --entrypoint php "$IMAGEM" vendor/bin/phpunit
+
+      - name: Gerar o pacote
+        run: docker run --rm -v "$PWD":/app -w /app --entrypoint php "$IMAGEM" build/build.php
