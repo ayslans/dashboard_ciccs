@@ -280,7 +280,8 @@ bash docker/instalar.sh                                                    # bui
   depois de instalar e falha nesse caso; por isso `instalar.sh` copia o zip para dentro do container.
 - No primeiro login o Joomla inicia o tour guiado (plugin *System - Guided Tours*), que redireciona para o
   Home Dashboard; no ambiente local ele foi desativado.
-- Ainda não existem phpstan/phpcs/eslint/Cypress configurados (§11.5/§11.6): adicione quando o CI for criado.
+- O CI (`.github/workflows/ci.yml`) roda o phpunit e gera o pacote em todo PR. Ainda não existem
+  phpstan/phpcs/eslint/Cypress configurados (§11.5/§11.6).
 
 Instalação no site: **Sistema → Instalar → Extensões** (upload do zip) ou
 `php cli/joomla.php extension:install --path=<zip gravável>`. No nginx do site, bloqueie

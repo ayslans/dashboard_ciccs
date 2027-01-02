@@ -167,7 +167,7 @@ _Regras dos indicadores, arquitetura e convenções estão no [CLAUDE.md](CLAUDE
 
 ## Próximos passos
 
-- [ ] Integração contínua com os testes em cada pull request
+- [x] Integração contínua com os testes em cada pull request
 - [ ] Análise estática e padronização de código (PHPStan e PHPCS)
 - [ ] Testes de ponta a ponta das telas
 
