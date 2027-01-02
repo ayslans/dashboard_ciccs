@@ -185,6 +185,10 @@ A `main` é protegida: toda mudança entra por pull request.
 4. Envie a branch (`git push origin feat/minha-melhoria`)
 5. Abra um pull request com o que mudou, por quê e como foi verificado
 
+O Dependabot propõe atualizações semanais de pacotes, imagens e actions. O PR-Agent comenta a revisão nos pull
+requests quando o secret `OPENAI_KEY` está cadastrado; quem tem acesso ao repositório pode pedir outra com o
+comentário `/review`.
+
 <p align="right">(<a href="#readme-top">voltar ao topo</a>)</p>
 
 ## Licença
